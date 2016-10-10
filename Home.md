@@ -120,5 +120,75 @@ namespace RandomNumber
 1. ให้พิมพ์ค่าตัวแปร boolean ในข้อ 3 ออกทางหน้าจอ
 
 
+##การเขียนโปรแกรมด้วยตัวดำเนินการทางตรรกะ
+
+ตัวแปรชนิด boolean มักจะถูกใช้เป็นที่เก็บผลที่เกิดจากการดำเนินการทางตรรกะ เช่น AND, OR, NOT เป็นต้น ซึ่งการดำเนินการทางตรรกะจะมีตารางความจริง เป็นตัวบอกผลในการดำเนินการของตัวดำเนินการต่างๆ ดังตัวย่าง
+
+**Y = A AND B**
+
+A|	B|	Y
+:----:|:-----:|:-----:
+0	|0	|0
+0	|1	|0
+1	|0	|0
+1	|1	|1
+
+
+Y = A OR B
+A	B	Y
+0	0	
+0	1	
+1	0	
+1	1	
+	Y = NOT A
+A	Y
+0	1
+1	0
+
+
+##ตัวดำเนินการในภาษา C# ใช้เครื่องหมายต่างๆ ดังต่อไปนี้
+การดำเนินการ | เครื่องหมาย
+-----------|:------------:
+Logical AND |	&
+Logical XOR |	^
+Logical OR |	\|
+
+ตัวอย่างภาษา C# ต่อไปนี้เป็นการพิมพ์ตารางความจริงออกทางหน้าจอ
+using System;
+namespace thruthTable
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            bool A, B,Y;
+            Console.WriteLine("      Y = A AND B");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("   A      B\t|  Y");
+            Console.WriteLine("-----------------------");
+            A = false; B = false; Y = A & B;
+            Console.WriteLine(" {0}\t{1}\t| {2}", A,B,Y);
+            A = false; B = true; Y = A & B;
+            Console.WriteLine(" {0}\t{1}\t| {2}", A, B, Y);
+            A = true; B = false; Y = A & B;
+            Console.WriteLine(" {0}\t{1}\t| {2}", A, B, Y);
+            A = true; B = true; Y = A & B;
+            Console.WriteLine(" {0}\t{1}\t| {2}", A, B, Y);
+            Console.WriteLine("-----------------------");
+        }
+    }
+}
+ผลที่ได้คือ 
+      Y = A AND B
+-----------------------
+   A      B     |  Y
+-----------------------
+ False  False   | False
+ False  True    | False
+ True   False   | False
+ True   True    | True
+-----------------------
+
+
 
 	
