@@ -143,13 +143,16 @@ A|	B|	Y
 1 | 0 |	
 1 | 1 |
 	
-	Y = NOT A
-A	Y
-0	1
-1	0
+**Y = NOT A**
+
+A | Y
+:---:|:---:
+0 | 1
+1 | 0
 
 
 ##ตัวดำเนินการในภาษา C# ใช้เครื่องหมายต่างๆ ดังต่อไปนี้
+
 การดำเนินการ | เครื่องหมาย
 -----------|:------------:
 Logical AND |	&
@@ -157,6 +160,7 @@ Logical XOR |	^
 Logical OR |	\|
 
 ตัวอย่างภาษา C# ต่อไปนี้เป็นการพิมพ์ตารางความจริงออกทางหน้าจอ
+```csharp
 using System;
 namespace thruthTable
 {
@@ -181,7 +185,10 @@ namespace thruthTable
         }
     }
 }
+```
+
 ผลที่ได้คือ 
+```
       Y = A AND B
 -----------------------
    A      B     |  Y
@@ -191,7 +198,7 @@ namespace thruthTable
  True   False   | False
  True   True    | True
 -----------------------
-
+```
 
 
 	
